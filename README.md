@@ -171,7 +171,7 @@ Each state row is represented as a 32-bit word in the order
 `{col0, col1, col2, col3}`.
 
 ![Serial load and state
-mapping](<img width="1920" height="1080" alt="07_minimal_system_and_state_mapping" src="https://github.com/user-attachments/assets/b294ad7d-dea2-4f3d-acc2-534e1a467e64" />
+mapping](![Serial load and state mapping](docs/images/07_minimal_system_and_state_mapping.webp)
 )
 
 ------------------------------------------------------------------------
