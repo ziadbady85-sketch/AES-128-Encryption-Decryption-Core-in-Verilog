@@ -170,9 +170,9 @@ Input bytes are loaded **column-major** into the 4×4 AES state.
 Each state row is represented as a 32-bit word in the order
 `{col0, col1, col2, col3}`.
 
-![Serial load and state
-mapping](./07_minimal_system_and_state_mapping.webp)
+(<img width="1920" height="1080" alt="07_minimal_system_and_state_mapping" src="https://github.com/user-attachments/assets/3dcdb6be-9848-4ba6-9b0f-c467da21fe89" />
 )
+
 
 ------------------------------------------------------------------------
 
