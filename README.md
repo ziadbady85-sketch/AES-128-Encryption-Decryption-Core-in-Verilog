@@ -224,8 +224,6 @@ giving approximately 100 cycles for the ten-round computation.
 ![Decryption
 FSM](https://github.com/user-attachments/assets/118a95cb-837b-4bac-8474-72777fe0f795)
 
-![Decryption
-micro-architecture](docs/images/04_decryption_microarchitecture.png)
 
 ![One decryption
 round](https://github.com/user-attachments/assets/7c41b39a-8c63-4f18-ba22-6ba358251afd)
