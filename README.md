@@ -428,6 +428,4 @@ Interested in Digital IC Design, RTL Design, and RTL Verification.
 
 ------------------------------------------------------------------------
 
-::: {align="center"}
-**AES-128 Encryption & Decryption Core --- Verilog RTL Project**
-:::
+
