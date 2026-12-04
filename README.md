@@ -2,7 +2,8 @@
 
 A complete AES-128 core written in synthesizable Verilog: a byte-serial **encryption** engine with on-the-fly key expansion, a matching **decryption** engine with an inverse key schedule, and a top-level wrapper that chains them into a full round trip. The design is verified in simulation and taken through Vivado synthesis and implementation on an Artix-7 (`xc7a35tcpg236-1`).
 
-![System overview](docs/images/01_system_overview.png)
+![System overview](<img width="1920" height="1080" alt="01_system_overview_neobrutalist" src="https://github.com/user-attachments/assets/325c8801-1bed-4ac1-91b4-f9800107ef9a" />
+)
 
 ## Highlights
 
@@ -49,7 +50,8 @@ Top level `AES_128`, parameters `Width = 8`, `count = 16`, `Rounds = 10`.
 
 Bytes are loaded **column-major** into the 4x4 state. `SL1_counter` walks the rows, `SL2_counter` walks the columns, and each state row is a 32-bit word `{col0, col1, col2, col3}`.
 
-![Serial load and state mapping](docs/images/07_serial_load_state_mapping.png)
+![Serial load and state mapping](<img width="1920" height="1080" alt="07_minimal_system_and_state_mapping" src="https://github.com/user-attachments/assets/c88c5b6b-c5cb-4ead-b58a-0d3755c4c774" />
+)
 
 Inside the top level, the encryption core streams its ciphertext and its last round key (`key_out`, K10) into the decryption core, and `start_dec` kicks off decryption. The top-level output is therefore the decrypted plaintext, which makes the full round trip observable from the outside. Each core can also be simulated on its own.
 
@@ -57,17 +59,20 @@ Inside the top level, the encryption core streams its ciphertext and its last ro
 
 `AES_Encryption` loads the 16 data bytes and 16 key bytes, applies the initial AddRoundKey, then runs ten rounds of SubBytes, ShiftRows, MixColumns (skipped in round 10), round-key generation and AddRoundKey. The final state is shifted out serially together with `K10`.
 
-![Encryption FSM](docs/images/02_encryption_fsm.png)
+![Encryption FSM](<img width="1920" height="1080" alt="02_encryption_fsm_pastel" src="https://github.com/user-attachments/assets/62d404e6-cc84-4364-8da6-1c99a66d7f7b" />
+)
 
 Round-key generation takes 8 cycles (RotWord, SubWord, Rcon XOR, then `W0`..`W3`), so one round costs 12 cycles and the whole computation takes about 120 cycles.
 
-![Encryption micro-architecture](docs/images/05_encryption_microarchitecture.png)
+![Encryption micro-architecture](<img width="1920" height="1080" alt="05b_encryption_microarchitecture_dark" src="https://github.com/user-attachments/assets/d3c914f4-6910-42af-a379-ee05c24910ef" />
+)
 
 ## Decryption core
 
 `AES_Decryption` takes the ciphertext and `K10`, and runs the inverse rounds: InvShiftRows, InvSubBytes, previous round-key generation, AddRoundKey and InvMixColumns (skipped in the last step). Previous round keys are rebuilt from the current key (`W3' = W3 ^ W2`, and so on), with RotWord, SubWord and Rcon applied to produce `W0`.
 
-![Decryption FSM](docs/images/03_decryption_fsm.png)
+![Decryption FSM](<img width="1920" height="1080" alt="03_decryption_fsm_flowchart_dark" src="https://github.com/user-attachments/assets/118a95cb-837b-4bac-8474-72777fe0f795" />
+)
 
 Decryption reuses the forward S-Box for the key schedule and the inverse S-Box for InvSubBytes.
 
@@ -75,7 +80,8 @@ Decryption reuses the forward S-Box for the key schedule and the inverse S-Box f
 
 One decryption round takes 10 cycles (1 + 1 + 6 + 1 + 1), about 100 cycles for the whole computation.
 
-![One decryption round](docs/images/06_decryption_round_timeline.png)
+![One decryption round](<img width="1920" height="1080" alt="04b_decryption_microarchitecture_dark" src="https://github.com/user-attachments/assets/7c41b39a-8c63-4f18-ba22-6ba358251afd" />
+)
 
 ## Verification
 
@@ -98,21 +104,27 @@ Measured latency in simulation, including serial load and serial output:
 
 ### Top level
 
-![Top-level waveform](docs/images/sim_top_waveform.png)
+![Top-level waveform](<img width="1875" height="397" alt="AES" src="https://github.com/user-attachments/assets/37ef4a56-eaaa-4723-93c4-cdf7730f394e" />
+)
 
-![Top-level console output](docs/images/sim_top_console.png)
+![Top-level console output](<img width="1731" height="329" alt="AES_1" src="https://github.com/user-attachments/assets/3c341336-6225-4367-9e8b-6a1656ec281f" />
+)
 
 ### Encryption
 
-![Encryption waveform](docs/images/sim_encryption_waveform.png)
+![Encryption waveform](<img width="1911" height="414" alt="Encryption" src="https://github.com/user-attachments/assets/e6fbfcc3-592c-4334-a546-05629537783a" />
+)
 
-![Encryption console output](docs/images/sim_encryption_console.png)
+![Encryption console output](<img width="1911" height="135" alt="Encryption_1" src="https://github.com/user-attachments/assets/9ffb1bd9-f78b-432f-836b-b1a2e72ae7e0" />
+)
 
 ### Decryption
 
-![Decryption waveform](docs/images/sim_decryption_waveform.png)
+![Decryption waveform](<img width="1911" height="334" alt="Decryption" src="https://github.com/user-attachments/assets/bb882250-c4c7-409a-ae46-d352c1086129" />
+)
 
-![Decryption console output](docs/images/sim_decryption_console.png)
+![Decryption console output](<img width="1911" height="140" alt="Decryption_1" src="https://github.com/user-attachments/assets/56e1e91c-6459-40d4-ad74-7925f91162bc" />
+)
 
 ## FPGA implementation
 
@@ -122,11 +134,13 @@ Target: Artix-7 `xc7a35tcpg236-1`, top module `AES_128`, Vivado default synthesi
 
 Elaborated design (RTL view):
 
-![Elaborated schematic](docs/images/schematic_elaborated.png)
+![Elaborated schematic](<img width="1481" height="741" alt="elaborated" src="https://github.com/user-attachments/assets/92a63c00-2e25-4e85-8a3f-6a4df57ac288" />
+)
 
 Synthesized design, with I/O buffers and the global clock buffer inserted:
 
-![Synthesized schematic](docs/images/schematic_synthesized.png)
+![Synthesized schematic](<img width="1491" height="777" alt="syn" src="https://github.com/user-attachments/assets/5293f793-ebdb-439d-8188-7d4c34bdf488" />
+)
 
 ### Utilization
 
@@ -151,25 +165,18 @@ Per module (post-implementation):
 
 Post-synthesis utilization:
 
-![Utilization after synthesis](docs/images/util_synthesis.png)
+![Utilization after synthesis](<img width="1607" height="346" alt="Screenshot 2026-12-04 005231" src="https://github.com/user-attachments/assets/05c935ea-1ded-4a9e-949f-8cd618c09f58" />
+)
 
 Post-implementation utilization:
 
-![Utilization after implementation](docs/images/util_implementation.png)
+![Utilization after implementation](<img width="1606" height="367" alt="Screenshot 2026-12-04 050905" src="https://github.com/user-attachments/assets/bc808ff7-bdc2-4864-958f-7e4a6d7532d7" />
+)
 
 Placed design on the device:
 
-![Device layout](docs/images/device_layout.png)
-
-### Timing
-
-| Metric | Value |
-|---|---|
-| Clock period constraint | 10.000 ns |
-| Worst negative slack (WNS) | XX.XXX ns |
-| Total negative slack (TNS) | XX.XXX ns |
-| Worst hold slack (WHS) | XX.XXX ns |
-| Estimated Fmax | XX MHz |
+![Device layout](<img width="1494" height="764" alt="Screenshot 2026-12-04 050715" src="https://github.com/user-attachments/assets/bdd8487c-d208-431c-a1bd-12ddfa71c577" />
+)
 
 ### Power
 
@@ -179,47 +186,9 @@ Vectorless estimate from the implemented netlist (confidence level: low):
 |---|---|---|---|
 | 0.584 W | 0.512 W | 0.073 W | 27.9 °C |
 
-![Power report](docs/images/power_report.png)
+![Power report](<img width="990" height="391" alt="Screenshot 2026-12-04 051003" src="https://github.com/user-attachments/assets/bedf8fba-6dc2-4638-98df-f0eabe109e6e" />
+)
 
-## How to run
-
-### Simulation
-
-Run from the `tb/` folder so the table files are found.
-
-Icarus Verilog:
-
-```bash
-cd tb
-iverilog -o sim ../rtl/*.v AES-128_tb.v
-vvp -n sim
-```
-
-ModelSim / Questa:
-
-```bash
-cd tb
-vlog ../rtl/*.v AES-128_tb.v
-vsim -c AES_128_tb -do "run -all; quit -f"
-```
-
-The encryption-only and decryption-only benches are `AES_Encryption_tb` and `AES_Decryption_tb`.
-
-### Vivado
-
-1. Create an RTL project with part `xc7a35tcpg236-1`.
-2. Add `rtl/*.v` as design sources, `tb/*.v` as simulation sources, and `constraints/aes_basys3.xdc` as constraints.
-3. Set `AES_128` as the top module.
-4. Run synthesis, then implementation, and open the utilization, timing and power reports from the implemented design.
-
-The constraints file uses the Basys 3 pinout for the 30 top-level ports. The design has been taken through synthesis and implementation only; it has not been tested on hardware.
-
-## Design notes
-
-- The lookup tables are filled in `initial` blocks inside each module. They are read-only, so synthesis infers constant ROMs. The testbenches still load the same tables from the `.txt` files, which is harmless.
-- LUT usage is high because the datapath is fully parallel per byte lane: SubBytes reads the S-Box 16 times at once, the key schedule 4 times, and MixColumns evaluates 64 `gmul` calls (each with two log lookups, an add and an exp lookup) per core.
-- The reset is asynchronous and active-high with no synchronizer.
-- The core processes one block at a time with no chaining mode.
 
 ## Future work
 
@@ -233,4 +202,4 @@ The constraints file uses the Basys 3 pinout for the 30 top-level ports. The des
 ## Author
 
 Ziad, Electronics & Communication Engineering student focused on digital IC design and RTL engineering.
-LinkedIn: [your profile link]
+LinkedIn: [www.linkedin.com/in/ziad-bady-rtl]
